@@ -624,7 +624,7 @@ static void visitorWrapper(Path path, const std::function<Path::VisitResult(cons
             path.append('/');
         }
 #else
-        isDir              = path.isDir();
+        isDir = path.isDir();
         if (isDir)
             path.append('/');
 #endif

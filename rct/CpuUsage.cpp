@@ -84,14 +84,14 @@ static int64_t currentUsage()
     for (int cpu_id = 0; cpu_id < ncpu; ++cpu_id) {
         size_t cpu_usage_mib_len = 4;
         int cpu_usage_mib[cpu_usage_mib_len];
-        int cpu_usage                         = 0;
+        int cpu_usage = 0;
 #if defined(OS_FreeBSD)
         const char *cpu_usage_sysctl_name_fmt = "dev.cpu.%d.cx_usage";
 #else
         const char *cpu_usage_sysctl_name_fmt = "hw.acpi.cpu%d.cx_usage";
 #endif
-        size_t sysctl_entry_name_len          = snprintf(NULL, 0, cpu_usage_sysctl_name_fmt, cpu_id) + 1;
-        char *mib_name                        = (char *)malloc(sysctl_entry_name_len);
+        size_t sysctl_entry_name_len = snprintf(NULL, 0, cpu_usage_sysctl_name_fmt, cpu_id) + 1;
+        char *mib_name               = (char *)malloc(sysctl_entry_name_len);
         snprintf(mib_name, sysctl_entry_name_len, cpu_usage_sysctl_name_fmt, cpu_id);
 
         if (-1 == sysctlnametomib(mib_name, cpu_usage_mib, &cpu_usage_mib_len)) {

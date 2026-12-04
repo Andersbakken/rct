@@ -96,7 +96,7 @@ public:
     {                                                                                                                         \
         return Flags<T>::construct(static_cast<unsigned long long>(mValue) OP static_cast<unsigned long long>(other.mValue)); \
     }                                                                                                                         \
-    Flags<T> &operator OP##=(Flags<T> other)                                                                                  \
+    Flags<T> &operator OP## = (Flags<T> other)                                                                                \
     {                                                                                                                         \
         mValue = static_cast<unsigned long long>(mValue) OP static_cast<unsigned long long>(other.mValue);                    \
         return *this;                                                                                                         \
@@ -264,7 +264,7 @@ private:
     RCT_FLAGS_OPERATOR(/, L, R, ORIG)
 
 #define RCT_FLAGS_MEMBER_OPERATOR(OP, T, ORIG)                                      \
-    inline Flags<ORIG> operator OP##=(Flags<ORIG> &f, T l)                          \
+    inline Flags<ORIG> operator OP## = (Flags<ORIG> & f, T l)                       \
     {                                                                               \
         f OP## = Flags<ORIG>(static_cast<ORIG>(l));                                 \
         return f;                                                                   \
@@ -310,9 +310,9 @@ private:
         return Flags<T>::construct(~+t); \
     }
 
-#define RCT_FLAG_FRIEND(OP, TYPE)                           \
-    friend TYPE operator OP(TYPE, TYPE);                    \
-    friend Flags<TYPE> operator OP##=(Flags<TYPE> &, TYPE); \
+#define RCT_FLAG_FRIEND(OP, TYPE)                             \
+    friend TYPE operator OP(TYPE, TYPE);                      \
+    friend Flags<TYPE> operator OP## = (Flags<TYPE> &, TYPE); \
     friend Flags<TYPE> operator OP(Flags<TYPE>, TYPE)
 
 #define RCT_FLAGS_FRIEND(TYPE) \

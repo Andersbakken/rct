@@ -25,7 +25,8 @@ public:
     bool finalized;
 
     SHA256Private()
-        : ctx(EVP_MD_CTX_new()), finalized(false)
+        : ctx(EVP_MD_CTX_new())
+        , finalized(false)
     {
         EVP_DigestInit_ex(ctx, EVP_sha256(), nullptr);
     }

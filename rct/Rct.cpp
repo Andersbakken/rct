@@ -320,7 +320,7 @@ bool gettime(timeval *time)
         memset(time, 0, sizeof(timeval));
         return false;
     }
-    time->tv_sec = spec.tv_sec;
+    time->tv_sec  = spec.tv_sec;
     time->tv_usec = spec.tv_nsec / 1000;
 #else
 #error No EventLoop::gettime() implementation

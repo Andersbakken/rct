@@ -168,12 +168,12 @@ void WatcherData::perform()
     // ### might make sense to have multiple streams instead of recreating one for each change
     // ### and then merge them if the stream count reaches a given treshold
 
-    const int pathSize = paths.size();
+    const int pathSize      = paths.size();
     FSEventStreamRef newfss = 0;
 
     if (pathSize) {
         StackBuffer<1024, CFStringRef> refs(pathSize);
-        int i = 0;
+        int i                = 0;
         const Set<Path> copy = paths;
         for (const Path &path : copy) {
             refs[i++] = CFStringCreateWithCStringNoCopy(kCFAllocatorDefault, path.c_str(), kCFStringEncodingUTF8, kCFAllocatorNull);
@@ -188,7 +188,7 @@ void WatcherData::perform()
             CFRelease(refs[j]);
 
         FSEventStreamContext ctx = { 0, this, 0, 0, 0 };
-        newfss = FSEventStreamCreate(kCFAllocatorDefault, notifyCallback, &ctx, list, since, .1, kFSEventStreamCreateFlagIgnoreSelf | kFSEventStreamCreateFlagFileEvents);
+        newfss                   = FSEventStreamCreate(kCFAllocatorDefault, notifyCallback, &ctx, list, since, .1, kFSEventStreamCreateFlagIgnoreSelf | kFSEventStreamCreateFlagFileEvents);
 
         CFRelease(list);
     }

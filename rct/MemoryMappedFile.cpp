@@ -75,8 +75,8 @@ MemoryMappedFile &MemoryMappedFile::operator=(MemoryMappedFile &&f_other)
     mFd         = f_other.mFd;
     f_other.mFd = -1;
 
-    mFileSize           = f_other.mFileSize;
-    f_other.mFileSize   = 0;
+    mFileSize         = f_other.mFileSize;
+    f_other.mFileSize = 0;
 #endif
 
     return *this;
